@@ -1,0 +1,52 @@
+# Paper Trader defaults. Change them in the app's Settings page (saved to <data folder>/config.yaml),
+# or edit here. All amounts are in the account currency (USD). These are parameters, not expected returns.
+
+mode: paper            # only paper (simulated ledger) is supported; no real broker is connected
+account:
+  starting_equity: 100000   # simulated starting cash
+
+data:
+  years: 10                 # how many years of daily prices to backtest on
+  crypto_exchange: okx      # ccxt public data, no API key; could be binance / kraken / coinbase (whatever your region can reach)
+
+universe:
+  stocks_etfs: [SPY, QQQ, IWM, GLD, TLT, AAPL, MSFT, NVDA]
+  crypto: [BTC/USDT, ETH/USDT, SOL/USDT]
+  pairs:                    # pairs-trading candidates (lecture 12, cointegration)
+    - [KO, PEP]
+    - [GLD, GDX]
+    - [BTC/USDT, ETH/USDT]
+
+costs:                      # one-way cost, as a share of traded value
+  stock_fee_bps: 1
+  stock_slippage_bps: 2
+  crypto_fee_bps: 10
+  crypto_slippage_bps: 5
+  stress_multiplier: 2      # gate 3: must still survive with costs doubled
+
+research:
+  allow_short: false        # false = long or flat only
+  walk_forward_folds: 5
+  min_train_years: 3
+  gate_oos_sharpe: 0.5      # gate 1: minimum out-of-sample annual Sharpe (before costs)
+  gate_fold_hit_ratio: 0.6  # gate 1: share of out-of-sample segments that must be positive
+  permutations: 2000        # gate 2: number of shuffles in the luck test
+  gate_fdr_q: 0.10          # gate 2: Benjamini-Hochberg false discovery rate cap on permutation p-values
+  gate_dsr: 0.95            # gate 2: minimum deflated Sharpe probability
+  gate_net_sharpe: 0.3      # gate 3: minimum out-of-sample Sharpe after costs (and > 0 with costs doubled)
+
+today:
+  garch_window_days: 1000
+  stop_sigma_mult: 2.0      # stop = entry ± k × GARCH daily vol × √holding days
+  holding_days: 5
+  mc_paths: 10000           # Monte Carlo paths
+  kelly_fraction: 0.25      # use a quarter of full Kelly
+
+limits:                     # your limits; every ticket is checked against them
+  max_position_pct: 0.10    # max share of the account in one trade
+  max_risk_per_trade_pct: 0.01   # max share of the account lost if a stop is hit
+  max_open_positions: 5
+  max_gross_exposure_pct: 0.60
+  var_confidence: 0.99
+  max_portfolio_var_pct: 0.02    # max one-day portfolio VaR
+  daily_loss_limit_pct: 0.03     # if today's paper loss exceeds this, no new entries today

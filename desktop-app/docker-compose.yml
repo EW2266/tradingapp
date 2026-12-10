@@ -1,0 +1,8 @@
+services:
+  paper-trader:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data      # your paper ledger, tickets, research runs and price cache
+    restart: unless-stopped

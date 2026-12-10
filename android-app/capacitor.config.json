@@ -1,0 +1,9 @@
+{
+  "appId": "com.ew2266.papertrader",
+  "appName": "Paper Trader",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#111214" },
+  "plugins": {
+    "CapacitorHttp": { "enabled": true }
+  }
+}

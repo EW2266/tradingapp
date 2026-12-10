@@ -1,0 +1,12 @@
+sharpe: {file: sharpe.md, title: Sharpe ratio}
+walk_forward: {file: walk_forward.md, title: Walk-forward testing}
+luck_test: {file: luck_test.md, title: Luck test}
+costs: {file: costs.md, title: Trading costs}
+momentum: {file: momentum.md, title: Time-series momentum}
+mean_reversion: {file: mean_reversion.md, title: Mean reversion}
+breakout: {file: breakout.md, title: Channel breakout}
+cointegration: {file: cointegration.md, title: Cointegration and pairs}
+garch: {file: garch.md, title: GARCH stop-loss}
+monte_carlo: {file: monte_carlo.md, title: Monte Carlo}
+kelly: {file: kelly.md, title: Kelly sizing}
+var: {file: var.md, title: Value at Risk}
