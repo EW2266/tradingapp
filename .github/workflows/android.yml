@@ -1,0 +1,53 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ['android-app/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: android-app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install
+        run: npm ci
+      - name: Engine tests (checked against the Python version)
+        run: npm test
+      - name: Build web app
+        run: npm run build
+      - name: Copy into the Android project
+        run: npx cap sync android
+      - name: Build APK
+        working-directory: android-app/android
+        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - name: Collect APK
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk PaperTrader.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PaperTrader-apk
+          path: android-app/PaperTrader.apk
+      - name: Publish as the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest PaperTrader.apk --prerelease \
+            --title "Paper Trader (build ${{ github.run_number }})" \
+            --notes "Install PaperTrader.apk on your Android phone. Paper trading only. Built from ${{ github.sha }}."
