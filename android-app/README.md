@@ -17,3 +17,9 @@ GitHub Actions build it (`.github/workflows/android.yml`).
 **API keys** are stored only on the phone (app storage) and sent only to the provider you pick.
 **Signing:** debug builds use the committed `android/app/papertrader-debug.keystore` so updates install over each
 other. It is not a secret; create your own private key before publishing anywhere.
+
+## Credits
+
+The engine in `src/engine/` is a JavaScript port of the Python engine in `desktop-app/`. That engine's core methods are adapted
+from [mit-trader-skill](https://github.com/Allencake/mit-trader-skill) © 2026 Allencake, MIT License (see
+`../desktop-app/LICENSE-mit-trader-skill`), and based on MIT OpenCourseWare 18.S096. Not affiliated with MIT.

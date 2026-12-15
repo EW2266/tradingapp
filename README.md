@@ -30,6 +30,8 @@ prices and checks they agree (backtest results, approvals, GARCH stop, VaR, ADF,
 
 ## Skills and tech
 
+The core research methods come from [mit-trader-skill](https://github.com/Allencake/mit-trader-skill) (see [Credits](#credits)). This project translated and extended them, then added the web and Android apps, the JavaScript port, the parity tests and the CI.
+
 **Quantitative finance and statistics**
 - Backtesting with walk-forward out-of-sample validation, so strategies are never judged on the data they were fit to
 - Multiple-testing control: permutation tests, Benjamini-Hochberg false-discovery correction and the deflated Sharpe ratio
